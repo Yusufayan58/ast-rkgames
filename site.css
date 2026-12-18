@@ -47,10 +47,27 @@ p{margin:0}
 .oyunlar{background:var(--koyu)}
 .liste{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:36px}
 .kart{display:flex;flex-direction:column;align-items:flex-start}
-.kart img{border-radius:6px;width:100%}
+.kapak{display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;background:none;color:#fff;font:600 1rem/1 Barlow,"Segoe UI",sans-serif;cursor:pointer}
+.kapak img{width:100%;transition:opacity .15s}
+.kapak span{display:block;padding:11px 4px;background:#2B2E36;text-align:center}
+.kapak:hover img{opacity:.75}
+.kapak:hover span{background:var(--kirmizi)}
 .kart h3{font-size:1.5rem;margin:16px 0 8px}
 .kart p{color:var(--gri);margin-bottom:20px;font-size:1rem;line-height:1.5}
 .kart .btn{margin-top:auto}
+
+/* Ekran görüntüsü galerisi */
+.galeri{width:min(1200px,100vw - 32px);max-width:none;max-height:calc(100dvh - 24px);padding:24px;border:1px solid var(--cizgi);border-radius:8px;background:var(--koyu);color:var(--beyaz)}
+.galeri::backdrop{background:rgba(0,0,0,.8)}
+.galeri-ust,.galeri-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.galeri h2{font-size:clamp(1.5rem,4vw,2.25rem)}
+.galeri .btn{font-family:inherit;font-size:1rem;line-height:1.4;border:0;color:#fff;cursor:pointer}
+.galeri .btn.sade:hover{color:var(--siyah)}
+.galeri .btn[hidden]{display:none}
+.galeri .btn:disabled{opacity:.35;pointer-events:none}
+.serit{display:flex;gap:16px;overflow-x:auto;margin:20px 0;padding-bottom:10px;scroll-snap-type:x proximity;scrollbar-color:#5a5e69 transparent;scrollbar-width:thin}
+.serit img{flex:none;height:min(540px,100dvh - 260px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;scroll-snap-align:start}
+.serit img.yatay{width:min(100%,(100dvh - 260px)*2.24);height:auto}
 
 /* Haberler */
 .baslik-satiri{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:28px}
@@ -88,7 +105,8 @@ p{margin:0}
 @media (max-width:1100px){
   .liste{grid-template-columns:1fr 1fr}
   .kart{display:grid;grid-template-columns:112px 1fr;gap:0 20px}
-  .kart img{grid-row:1/4}
+  .kapak{grid-row:1/4;align-self:start}
+  .kapak span{font-size:.875rem;padding:8px 4px}
   .kart h3{margin-top:0}
   .kart p{margin-bottom:14px}
   .kart .btn{justify-self:start}
@@ -99,6 +117,10 @@ p{margin:0}
   .kareler{display:flex;overflow-x:auto;gap:14px;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x proximity;scroll-padding-left:20px}
   .kareler li{flex:0 0 78%;scroll-snap-align:start}
   .haber{grid-template-columns:1fr}
+  .galeri{padding:16px}
+  .galeri .btn{padding:11px 12px}
+  .galeri .dizi{gap:8px}
+  .galeri-alt{gap:12px 8px}
 }
 @media (max-width:640px){
   html{scroll-padding-top:120px}

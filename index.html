@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://asturkgames.com/">
 <meta property="og:image" content="https://asturkgames.com/gorsel/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 
@@ -59,31 +59,46 @@
       <h2>Oyunlarımız</h2>
       <div class="liste">
       <article class="kart">
-        <img src="gorsel/restoran-simulatoru.webp" width="720" height="720" alt="Restoran Simülatörü 3D oyun simgesi" loading="lazy">
+        <button class="kapak" type="button" data-oyun="restoran-simulatoru" data-ad="Restoran Simülatörü 3D" data-link="https://play.google.com/store/apps/details?id=restorant.sim" aria-haspopup="dialog" aria-label="Restoran Simülatörü 3D: ekran görüntülerini aç">
+          <img src="gorsel/restoran-simulatoru.webp" width="720" height="720" alt="" loading="lazy">
+          <span>Görselleri gör</span>
+        </button>
         <h3>Restoran Simülatörü 3D</h3>
         <p>Restoranını kur, büyüt ve yönet. Türkçe ve İngilizce oynanır.</p>
         <a class="btn sade" href="https://play.google.com/store/apps/details?id=restorant.sim" target="_blank" rel="noopener" aria-label="Restoran Simülatörü 3D: Google Play’de aç">Google Play’de aç</a>
       </article>
       <article class="kart">
-        <img src="gorsel/keko-bird.webp" width="720" height="720" alt="Keko Bird oyun simgesi" loading="lazy">
+        <button class="kapak" type="button" data-oyun="keko-bird" data-ad="Keko Bird" data-link="https://play.google.com/store/apps/details?id=com.keko.bird" aria-haspopup="dialog" aria-label="Keko Bird: ekran görüntülerini aç">
+          <img src="gorsel/keko-bird.webp" width="720" height="720" alt="" loading="lazy">
+          <span>Görselleri gör</span>
+        </button>
         <h3>Keko Bird</h3>
         <p>Tek dokunuşla uç, dar boşluklardan geç, rekoru kır.</p>
         <a class="btn sade" href="https://play.google.com/store/apps/details?id=com.keko.bird" target="_blank" rel="noopener" aria-label="Keko Bird: Google Play’de aç">Google Play’de aç</a>
       </article>
       <article class="kart">
-        <img src="gorsel/flow-arrows.webp" width="720" height="720" alt="Flow Arrows oyun simgesi" loading="lazy">
+        <button class="kapak" type="button" data-oyun="flow-arrows" data-ad="Flow Arrows" data-link="https://play.google.com/store/apps/details?id=flow.arrows" aria-haspopup="dialog" aria-label="Flow Arrows: ekran görüntülerini aç">
+          <img src="gorsel/flow-arrows.webp" width="720" height="720" alt="" loading="lazy">
+          <span>Görselleri gör</span>
+        </button>
         <h3>Flow Arrows</h3>
         <p>Okları doğru sırayla çıkar, tahtayı temizle. Kolaydan zora 100 bölüm.</p>
         <a class="btn sade" href="https://play.google.com/store/apps/details?id=flow.arrows" target="_blank" rel="noopener" aria-label="Flow Arrows: Google Play’de aç">Google Play’de aç</a>
       </article>
       <article class="kart">
-        <img src="gorsel/flow-block.webp" width="720" height="720" alt="Flow Block oyun simgesi" loading="lazy">
+        <button class="kapak" type="button" data-oyun="flow-block" data-ad="Flow Block" data-link="https://play.google.com/store/apps/details?id=flowblock.com" aria-haspopup="dialog" aria-label="Flow Block: ekran görüntülerini aç">
+          <img src="gorsel/flow-block.webp" width="720" height="720" alt="" loading="lazy">
+          <span>Görselleri gör</span>
+        </button>
         <h3>Flow Block</h3>
         <p>Renkli blokları kuma dönüştür, aynı rengi duvardan duvara bağla, alanı temizle.</p>
         <a class="btn sade" href="https://play.google.com/store/apps/details?id=flowblock.com" target="_blank" rel="noopener" aria-label="Flow Block: Google Play’de aç">Google Play’de aç</a>
       </article>
       <article class="kart">
-        <img src="gorsel/rgb-2048.webp" width="720" height="720" alt="RGB 2048 oyun simgesi" loading="lazy">
+        <button class="kapak" type="button" data-oyun="rgb-2048" data-ad="RGB 2048" data-link="https://play.google.com/store/apps/details?id=rgb2048.com" aria-haspopup="dialog" aria-label="RGB 2048: ekran görüntülerini aç">
+          <img src="gorsel/rgb-2048.webp" width="720" height="720" alt="" loading="lazy">
+          <span>Görselleri gör</span>
+        </button>
         <h3>RGB 2048</h3>
         <p>Sayıları birleştir, 2048’e ulaş. RGB ışıklı renkler ve internetsiz oynanış.</p>
         <a class="btn sade" href="https://play.google.com/store/apps/details?id=rgb2048.com" target="_blank" rel="noopener" aria-label="RGB 2048: Google Play’de aç">Google Play’de aç</a>
@@ -139,6 +154,23 @@
     </div>
   </section>
 </main>
+
+<dialog class="galeri" id="galeri" aria-labelledby="galeri-ad">
+  <div class="galeri-ust">
+    <h2 id="galeri-ad"></h2>
+    <button class="btn sade" type="button" data-kapat>Kapat</button>
+  </div>
+  <div class="serit" id="serit" tabindex="0" role="group" aria-label="Ekran görüntüleri"></div>
+  <div class="galeri-alt">
+    <div class="dizi">
+      <button class="btn sade" type="button" data-yon="-1">Önceki</button>
+      <button class="btn sade" type="button" data-yon="1">Sonraki</button>
+    </div>
+    <a class="btn" id="galeri-link" target="_blank" rel="noopener">Google Play’de aç</a>
+  </div>
+</dialog>
+<script>const EKRAN={"restoran-simulatoru":[[1210,540],[1210,540],[1210,540],[1210,540],[1210,540],[1210,540],[1210,540],[1210,540]],"keko-bird":[[425,848],[425,848],[425,848],[425,848]],"flow-arrows":[[432,909],[432,909],[432,909],[432,909],[432,909]],"flow-block":[[421,843],[472,941],[517,949]],"rgb-2048":[[432,915],[432,915],[432,915],[432,915]]};</script>
+<script src="galeri.js?v=2" defer></script>
 
 <footer class="alt">
   <div class="sar">
