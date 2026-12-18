@@ -45,11 +45,11 @@ p{margin:0}
 
 /* Oyunlar */
 .oyunlar{background:var(--koyu)}
-.liste{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px);margin-top:36px}
+.liste{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:36px}
 .kart{display:flex;flex-direction:column;align-items:flex-start}
 .kart img{border-radius:6px;width:100%}
-.kart h3{font-size:1.75rem;margin:20px 0 8px}
-.kart p{color:var(--gri);margin-bottom:20px}
+.kart h3{font-size:1.5rem;margin:16px 0 8px}
+.kart p{color:var(--gri);margin-bottom:20px;font-size:1rem;line-height:1.5}
 .kart .btn{margin-top:auto}
 
 /* Haberler */
@@ -63,6 +63,13 @@ p{margin:0}
 .sayfa-basi{margin-bottom:40px}
 .sayfa-basi h1{font-size:clamp(2.5rem,5vw,3.75rem)}
 .sayfa-basi p{color:var(--gri);margin-top:12px}
+
+/* Gizlilik metni */
+.metin h1{font-size:clamp(2.25rem,5vw,3.25rem);margin:28px 0 16px}
+.metin h2{font-size:1.5rem;margin:36px 0 10px}
+.metin p{max-width:70ch;overflow-wrap:break-word}
+.metin p+p{margin-top:12px}
+#en{border-top:1px solid var(--cizgi);margin-top:64px;padding-top:36px}
 
 /* Hakkımızda ve iletişim */
 .kimiz{background:var(--kirmizi)}
@@ -78,14 +85,17 @@ p{margin:0}
 .alt .sar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 .alt a:hover{color:var(--beyaz)}
 
-@media (max-width:820px){
-  .acilis .ikili,.kimiz .ikili{grid-template-columns:1fr}
-  .liste{grid-template-columns:1fr}
+@media (max-width:1100px){
+  .liste{grid-template-columns:1fr 1fr}
   .kart{display:grid;grid-template-columns:112px 1fr;gap:0 20px}
   .kart img{grid-row:1/4}
   .kart h3{margin-top:0}
   .kart p{margin-bottom:14px}
   .kart .btn{justify-self:start}
+}
+@media (max-width:820px){
+  .liste{grid-template-columns:1fr}
+  .acilis .ikili,.kimiz .ikili{grid-template-columns:1fr}
   .kareler{display:flex;overflow-x:auto;gap:14px;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x proximity;scroll-padding-left:20px}
   .kareler li{flex:0 0 78%;scroll-snap-align:start}
   .haber{grid-template-columns:1fr}
