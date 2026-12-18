@@ -1,308 +1,131 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <link rel="canonical" href="https://asturkgames.com/" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Astürk Games | Yusuf Ayan</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    
-    <meta name="description" content="Astürk Games - Yusuf Ayan tarafından kurulan bağımsız oyun stüdyosu. Keko Bird, Flow Arrows ve Restoran Simülatörü 3D oyunlarımızı keşfedin.">
-    <meta name="keywords" content="Astürk Games, Yusuf Ayan, Keko Bird, Flow Arrows, Restoran Simülatörü 3D, Indie Games, Mobil Oyun">
-
-    <style>
-        /* Genel Tasarım Ayarları */
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('arka.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Resim sabit kalır */
-            color: #ffffff;
-        }
-
-        /* Üst Menü (Header) */
-        header {
-            background-color: rgba(10, 15, 45, 0.75); 
-            backdrop-filter: blur(5px);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-            color: #ffffff;
-        }
-        
-        /* Menü Butonları Alanı */
-        .nav-buttons {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .nav-btn {
-            background-color: transparent;
-            color: white;
-            border: 2px solid #ffffff;
-            padding: 0.5rem 1.5rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-        .nav-btn:hover {
-            background-color: #ffffff;
-            color: #1a1a2e;
-        }
-
-        /* Ana İçerik */
-        main {
-            padding: 3rem 2rem;
-            text-align: center;
-            min-height: 60vh;
-        }
-        h1 {
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Oyun Kartları Konteyneri */
-        .games-container {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            margin-top: 3rem;
-        }
-
-        /* Tekil Oyun Kartı (Şeffaf Beyaz Cam Efekti) */
-        .game-card {
-            background-color: rgba(255, 255, 255, 0.15); /* Şeffaf beyaz */
-            backdrop-filter: blur(8px); /* Cam bulanıklığı */
-            border: 1px solid rgba(255, 255, 255, 0.2); /* İnce dış çerçeve */
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
-            width: 280px;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-        .game-card:hover {
-            transform: translateY(-5px);
-            background-color: rgba(255, 255, 255, 0.25); /* Tıklanırken hafif aydınlanır */
-        }
-
-        /* Oyun Görseli (Tıklanabilir) */
-        .game-image {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-            background-color: rgba(0, 0, 0, 0.2);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        .game-image:hover {
-            opacity: 0.8;
-        }
-
-        .game-title {
-            margin: 1.5rem 0 1rem;
-            font-size: 1.4rem;
-            color: #ffffff;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Yazı net okunsun diye gölge */
-        }
-
-        /* Tıklayınca Açılan Link/Metin Alanı */
-        .game-info {
-            display: none;
-            margin-top: 1rem;
-            animation: fadeIn 0.4s ease forwards;
-        }
-        .game-info.active {
-            display: block;
-        }
-
-        /* Buton Stilleri */
-        .play-link {
-            display: inline-block;
-            background-color: #4CAF50;
-            color: white;
-            padding: 0.7rem 1.5rem;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-        .play-link:hover {
-            background-color: #45a049;
-        }
-        .coming-soon {
-            display: inline-block;
-            background-color: #ff9800;
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        /* Hakkımızda / Footer Bölümü */
-        .about-section {
-            background-color: rgba(150, 20, 20, 0.8);
-            backdrop-filter: blur(5px);
-            color: white;
-            padding: 4rem 2rem;
-            text-align: center;
-            margin-top: 4rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        .about-section h2 {
-            color: #ffffff;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-        .about-text {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #ffffff;
-        }
-        .about-text strong {
-            color: #ffcccc;
-        }
-
-        /* İletişim Kısmı */
-        .contact-info {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-        }
-        
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-        
-        .social-btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background-color: rgba(255,255,255,0.1);
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            border: 1px solid rgba(255,255,255,0.3);
-            transition: all 0.3s ease;
-        }
-        
-        .social-btn:hover {
-            background-color: white;
-            color: #c0392b; /* Üzerine gelince metin kırmızı olur */
-            transform: translateY(-3px);
-        }
-
-        /* Animasyon */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astürk Games | Yusuf Ayan</title>
+<meta name="description" content="Astürk Games, Yusuf Ayan tarafından kurulan bağımsız oyun stüdyosu. Restoran Simülatörü 3D, Keko Bird ve Flow Arrows oyunlarımızı keşfedin.">
+<link rel="canonical" href="https://asturkgames.com/">
+<link rel="icon" type="image/svg+xml" href="gorsel/ikon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#0D0E11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Astürk Games">
+<meta property="og:title" content="Astürk Games | Yusuf Ayan">
+<meta property="og:description" content="Astürk Games, Yusuf Ayan tarafından kurulan bağımsız oyun stüdyosu. Restoran Simülatörü 3D, Keko Bird ve Flow Arrows oyunlarımızı keşfedin.">
+<meta property="og:url" content="https://asturkgames.com/">
+<meta property="og:image" content="https://asturkgames.com/gorsel/paylasim.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo">ASTÜRK GAMES</div>
-        <div class="nav-buttons">
-            <button class="nav-btn" onclick="window.open('haberler/haberler.html', '_blank')">Haberler</button>
-            <button class="nav-btn" onclick="scrollToContact()">İletişim</button>
-            <button class="nav-btn" onclick="scrollToAbout()">Hakkımızda</button>
+<header class="ust">
+  <div class="sar">
+    <a href="./" aria-label="Astürk Games ana sayfa"><img src="gorsel/logo.svg" width="243" height="48" alt="Astürk Games"></a>
+    <nav aria-label="Ana menü">
+      <a href="#oyunlar">Oyunlar</a>
+      <a href="haberler/haberler.html">Haberler</a>
+      <a href="#about">Hakkımızda</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="acilis">
+    <div class="sar">
+      <div class="ikili">
+        <div>
+          <p class="oyun">Restoran Simülatörü 3D</p>
+          <h1>Küçük bir dükkânla başla, şehrin en iyi restoranını kur</h1>
+          <p class="aciklama">Kendi şefini yarat, yemekleri pişir, müşterileri ağırla. Kazandıkça restoranını genişlet ve yenile.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=restorant.sim" target="_blank" rel="noopener">Google Play’den indir</a>
         </div>
-    </header>
+        <img class="ekran" src="gorsel/restoran-oyun.webp" width="1210" height="540" alt="Restoran Simülatörü 3D oyun ekranı: yukarıdan görünen küçük bir restoran, masada müşteriler ve yanından geçen yol">
+      </div>
+      <ul class="kareler">
+        <li><img class="ekran" src="gorsel/restoran-karakter.webp" width="1210" height="540" alt="Karakter yaratma ekranı" loading="lazy"><p>Şefini kendin yarat</p></li>
+        <li><img class="ekran" src="gorsel/restoran-seviye.webp" width="1210" height="540" alt="Seviye geçidi ekranı" loading="lazy"><p>Seviye atla, yeni yemek ve eşyalar aç</p></li>
+        <li><img class="ekran" src="gorsel/restoran-mutfak.webp" width="1210" height="540" alt="Restoran yönetim ekranı" loading="lazy"><p>Mutfağı, personeli ve parayı yönet</p></li>
+      </ul>
+    </div>
+  </section>
 
-    <main>
-        <h1>Oyunlarımız</h1>
-        <p>Bağlantıları görmek için oyun görsellerine tıklayın!</p>
-        
-        <div class="games-container">
-            <div class="game-card">
-                <img src="keko.png" alt="Keko Bird" class="game-image" onclick="toggleInfo('keko-info')">
-                <h2 class="game-title">Keko Bird</h2>
-                <div id="keko-info" class="game-info">
-                    <a href="https://play.google.com/store/apps/details?id=com.keko.bird&pcampaignid=web_share" target="_blank" class="play-link">Google Play'de İndir</a>
-                </div>
-            </div>
+  <section class="bolum oyunlar" id="oyunlar">
+    <div class="sar">
+      <h2>Oyunlarımız</h2>
+      <div class="liste">
+      <article class="kart">
+        <img src="gorsel/restoran-simulatoru.webp" width="720" height="720" alt="Restoran Simülatörü 3D oyun simgesi" loading="lazy">
+        <h3>Restoran Simülatörü 3D</h3>
+        <p>Restoranını kur, büyüt ve yönet. Türkçe ve İngilizce oynanır.</p>
+        <a class="btn sade" href="https://play.google.com/store/apps/details?id=restorant.sim" target="_blank" rel="noopener" aria-label="Restoran Simülatörü 3D: Google Play’de aç">Google Play’de aç</a>
+      </article>
+      <article class="kart">
+        <img src="gorsel/keko-bird.webp" width="720" height="720" alt="Keko Bird oyun simgesi" loading="lazy">
+        <h3>Keko Bird</h3>
+        <p>Tek dokunuşla uç, dar boşluklardan geç, rekoru kır.</p>
+        <a class="btn sade" href="https://play.google.com/store/apps/details?id=com.keko.bird" target="_blank" rel="noopener" aria-label="Keko Bird: Google Play’de aç">Google Play’de aç</a>
+      </article>
+      <article class="kart">
+        <img src="gorsel/flow-arrows.webp" width="720" height="720" alt="Flow Arrows oyun simgesi" loading="lazy">
+        <h3>Flow Arrows</h3>
+        <p>Okları doğru sırayla çıkar, tahtayı temizle. Kolaydan zora 100 bölüm.</p>
+        <a class="btn sade" href="https://play.google.com/store/apps/details?id=flow.arrows" target="_blank" rel="noopener" aria-label="Flow Arrows: Google Play’de aç">Google Play’de aç</a>
+      </article>
+      </div>
+    </div>
+  </section>
 
-            <div class="game-card">
-                <img src="flow.png" alt="Flow Arrows" class="game-image" onclick="toggleInfo('flow-info')">
-                <h2 class="game-title">Flow Arrows</h2>
-                <div id="flow-info" class="game-info">
-                    <a href="https://play.google.com/store/apps/details?id=flow.arrows&pcampaignid=web_share" target="_blank" class="play-link">Google Play'de İndir</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <img src="restoran.png" alt="Restoran Simülatörü 3D" class="game-image" onclick="toggleInfo('restoran-info')">
-                <h2 class="game-title">Restoran Simülatörü 3D</h2>
-                <div id="restoran-info" class="game-info">
-                    <a href="https://play.google.com/store/apps/details?id=restorant.sim&pcampaignid=web_share" target="_blank" class="play-link">Google Play'de İndir</a>
-                </div>
-            </div>
+  <section class="bolum">
+    <div class="sar">
+      <div class="baslik-satiri"><h2>Haberler</h2><a href="haberler/haberler.html">Tüm haberler</a></div>
+      <article class="haber">
+        <time datetime="2026-11-21">21 Kasım 2026</time>
+        <div>
+          <h3>Yeni oyunlarımız ve Restoran Simülatör demosu yayında</h3>
+          <p>Restoran Simülatör ve proje ismi DHN olan iki yeni oyunumuz geliştirme aşamasında.</p>
         </div>
-    </main>
-
-    <footer id="about" class="about-section">
-        <h2>Hakkımızda</h2>
-        <div class="about-text">
-            <p><strong>Astürk Games</strong>, 11 Aralık 2025 tarihinde <strong>Yusuf Ayan</strong> tarafından kurulmuştur.</p>
-            <p>Mobil oyun dünyasına keyifli bir soluk getirme vizyonuyla yola çıkan stüdyomuz; oyunculara eğlenceli, akıcı ve yenilikçi deneyimler sunan gündelik (casual) bağımsız (indie) oyunlar geliştirmeye odaklanan yaratıcı bir oyun firmasıdır.</p>
+      </article>
+      <article class="haber">
+        <time datetime="2026-03-30">30 Mart 2026</time>
+        <div>
+          <h3>Haberler sayfamız açıldı</h3>
+          <p>Oyunlarımız, yeni projeler ve stüdyomuzla ilgili tüm güncellemeleri buradan paylaşacağız.</p>
         </div>
-        
-        <div id="contact" class="contact-info">
-            <h2>İletişim</h2>
-            <p>Gelişmelerden haberdar olmak ve bizimle iletişime geçmek için sosyal medya hesaplarımızı takip edebilirsiniz:</p>
-            <div class="social-links">
-                <a href="https://x.com/Asturk_games" target="_blank" class="social-btn">Twitter (X)</a>
-                <a href="https://www.instagram.com/asturk_games/" target="_blank" class="social-btn">Instagram</a>
-            </div>
-        </div>
-    </footer>
+      </article>
+    </div>
+  </section>
 
-    <script>
-        function toggleInfo(id) {
-            var element = document.getElementById(id);
-            if (element.classList.contains('active')) {
-                element.classList.remove('active');
-            } else {
-                element.classList.add('active');
-            }
-        }
+  <section class="bolum kimiz">
+    <div class="sar ikili">
+    <div id="about">
+      <h2>Hakkımızda</h2>
+      <p><strong>Astürk Games</strong>, 11 Aralık 2025 tarihinde <strong>Yusuf Ayan</strong> tarafından kuruldu.</p>
+      <p>Mobil oyun dünyasına keyifli bir soluk getirmek için yola çıkan stüdyomuz, eğlenceli, akıcı ve yenilikçi bağımsız oyunlar geliştiriyor.</p>
+    </div>
+    <div id="contact">
+      <h2>İletişim</h2>
+      <p>Gelişmelerden haberdar olmak için bizi takip edin. Soru, öneri ve hata bildirimi için yazabilirsiniz.</p>
+      <div class="dizi">
+        <a class="btn" href="https://www.instagram.com/asturk_games/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://x.com/Asturk_games" target="_blank" rel="noopener">X (Twitter)</a>
+        <a class="btn" href="https://discord.gg/GZyjUthZHD" target="_blank" rel="noopener">Discord</a>
+        <a class="btn" href="mailto:yusufayan495@gmail.com">E-posta gönder</a>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
 
-        function scrollToAbout() {
-            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
-        }
-        
-        // İletişim kısmına kaydıran fonksiyon
-        function scrollToContact() {
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
-    </script>
+<footer class="alt">
+  <div class="sar">
+    <span>© 2026 Astürk Games</span>
+    <a href="gizlilik.html">Gizlilik politikası</a>
+  </div>
+</footer>
 
 </body>
 </html>
