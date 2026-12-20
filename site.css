@@ -69,6 +69,16 @@ p{margin:0}
 .serit img{flex:none;height:min(540px,100dvh - 260px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;scroll-snap-align:start}
 .serit img.yatay{width:min(100%,(100dvh - 260px)*2.24);height:auto}
 
+/* Yakında */
+.yakinda .ikili{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.yakinda video{display:block;width:100%;height:auto;background:#000;aspect-ratio:16/9}
+.yakinda h3{font-size:clamp(2.25rem,4vw,3.25rem)}
+.yakinda .etiket{display:inline-block;margin-bottom:14px;padding:4px 10px;border:1px solid var(--kirmizi-acik);border-radius:3px;color:#ff8a99;font-weight:600;font-size:.9375rem}
+.yakinda .slogan{margin:8px 0 18px;font-weight:600;font-size:1.25rem}
+.yakinda p{max-width:52ch}
+.yakinda .not{margin-top:16px;color:var(--gri);font-size:.9375rem}
+.yakinda+.bolum{background:var(--koyu)}
+
 /* Haberler */
 .baslik-satiri{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:28px}
 .haber{display:grid;grid-template-columns:11rem 1fr;gap:8px 32px;padding-block:28px;border-top:1px solid var(--cizgi)}
@@ -113,7 +123,7 @@ p{margin:0}
 }
 @media (max-width:820px){
   .liste{grid-template-columns:1fr}
-  .acilis .ikili,.kimiz .ikili{grid-template-columns:1fr}
+  .acilis .ikili,.kimiz .ikili,.yakinda .ikili{grid-template-columns:1fr}
   .kareler{display:flex;overflow-x:auto;gap:14px;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x proximity;scroll-padding-left:20px}
   .kareler li{flex:0 0 78%;scroll-snap-align:start}
   .haber{grid-template-columns:1fr}
@@ -126,7 +136,7 @@ p{margin:0}
   html{scroll-padding-top:120px}
   .ust .sar{flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px}
   .ust img{height:38px;width:auto}
-  .ust nav{margin-inline:-10px;width:calc(100% + 20px);justify-content:space-between}
-  .ust nav a{padding:10px;font-size:1rem}
+  .ust nav{margin-inline:-6px;width:calc(100% + 12px);justify-content:space-between}
+  .ust nav a{padding:10px 6px;font-size:.9375rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
