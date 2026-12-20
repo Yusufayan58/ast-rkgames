@@ -86,6 +86,7 @@ p{margin:0}
 .haber h3,.haber h2{font-size:1.625rem;line-height:1.15;margin-bottom:8px}
 .haber p{color:var(--gri);max-width:65ch}
 .haber p+p{margin-top:12px}
+.haber-video{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:16/9;margin-top:16px;border-radius:6px;background:#000}
 .haber strong{color:var(--beyaz);font-weight:600}
 .sayfa-basi{margin-bottom:40px}
 .sayfa-basi h1{font-size:clamp(2.5rem,5vw,3.75rem)}
